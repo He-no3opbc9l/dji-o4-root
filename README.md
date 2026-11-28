@@ -50,16 +50,18 @@ byte N-2..N-1: CRC-16 (DJI OSDK wCRC_Table, init=0x3692, over entire frame)
 
 ## Tested firmware versions
 
-| Firmware | Root | ADB | antirollback |
-|----------|------|-----|--------------|
-| v01.00.0100 | yes | yes | no |
-| v01.00.0200 | yes | yes | no |
-| v01.00.0300 | yes | yes | no |
-| **v01.00.0400** | **yes** | **yes** | **yes (1)** |
+| Firmware | Root | ADB | antirollback | selinux permissive |
+|----------|------|-----|--------------|--------------------|
+| v01.00.0100 | yes | yes | no  | n/a |
+| v01.00.0200 | yes | yes | no  | n/a |
+| v01.00.0300 | yes | yes | no  | **yes** |
+| **v01.00.0400** | **yes** | **yes** | **yes (1)** | **yes** |
 
 > **v01.00.0200**: USB autosuspend causes instability on Linux, the script disables it automatically.
 >
 > **v01.00.0400** sets `antirollback:1`. Once installed, the device will refuse to flash any older firmware version.
+>
+> **selinux permissive**: `./selinux_permissive.sh flip` writes one byte in `/dev/mem` to switch the kernel to permissive at runtime. Not persistent across reboot. Phys addr `0x011c5998` is stable for the shared 5.4.123-rt59 kernel used by V0300/V0400; the other firmwares were not tested.
 
 ## Usage
 
