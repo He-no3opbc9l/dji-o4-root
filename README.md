@@ -72,32 +72,8 @@ Root and enable ADB automatically:
 sudo python3 root_and_adb.py
 ```
 
-Or spawn the root shell manually:
-```bash
-sudo python3 spawn_o4.py              # spawn persistent nc listener on :4444
-sudo python3 spawn_o4.py --cmd "id"   # run a single command
-sudo python3 spawn_o4.py --stop       # kill the listener
-```
-
-Then connect:
-```bash
-nc 192.168.42.2 4444
-```
-
-### Enable ADB
-
-Over the root shell:
-```bash
-setprop service.adb.root 1
-setprop service.adb.tcp.port 5555
-setprop sys.usb.config none
-sleep 3
-setprop sys.usb.config rndis,mass_storage,bulk,acm,adb
-```
-
 ## Notes
 
 - USB interface 4 (vendor bulk), endpoints 0x04 (OUT) / 0x85 (IN)
 - Same cmd_set/cmd_id as goggles, only dst differs (0x1D vs 0x5D)
-- Confirmed by brute-forcing all 256 cmd_ids under cmd_set=0x19 on dst=0x1D, only 0x31 responds
 - `adbd` ships on the device but starts under wrong SELinux label (`u:r:su:s0`), falls back to loopback:5037. The `sys.usb.config` trick above fixes this.
